@@ -10,6 +10,11 @@
     'https://play.google.com/store/apps/details?id=com.as1studio.tennisdraw' +
     '&referrer=utm_source%3Dhtml_draw%26utm_medium%3Dweb%26utm_campaign%3Dapp_promo';
   var DISMISS_KEY = 'tennisAppPromoDismissed';
+  // Google Play の公式バッジ（日本語）。決まり: 高さ 28px 以上・周りに高さの1/4の余白・色や形を変えない・最新版を使う。
+  // 最新版を使うため、コピーを置かずに Google のサーバーの画像を表示する。読めなければ文字のボタンに切り替える。
+  // 画像は 646x250 で上下に透明な余白がある（本体は 646x192）。幅 200px で本体の高さは約 59px。
+  var BADGE_URL = 'https://play.google.com/intl/ja/badges/static/images/badges/ja_badge_web_generic.png';
+  var BADGE_WIDTH = 200;
 
   function isIOS() {
     var ua = navigator.userAgent || '';
@@ -26,6 +31,8 @@
     var h = React.createElement;
     var state = React.useState(function () { return isIOS() || wasDismissed(); });
     var hidden = state[0], setHidden = state[1];
+    var badge = React.useState(true);
+    var badgeOk = badge[0], setBadgeOk = badge[1];
     if (hidden) return null;
 
     var dismiss = function () {
@@ -62,17 +69,31 @@
         '組み合わせを通知に表示（スマホの鍵を開けずに確認）など、練習会がもっと楽になります。',
         '基本の機能は無料です（広告あり）。'
       ),
-      h('a', {
-        href: STORE_URL, target: '_blank', rel: 'noopener',
-        style: {
-          display: 'block', textAlign: 'center', padding: '12px', borderRadius: 10,
-          background: '#1A6B3C', color: '#FFFFFF', fontWeight: 800, fontSize: 15,
-          textDecoration: 'none',
-        },
-      }, 'Google Play で見る'),
+      badgeOk
+        ? h('a', {
+            href: STORE_URL, target: '_blank', rel: 'noopener',
+            style: { display: 'block', width: BADGE_WIDTH, margin: '0 auto' },
+          },
+            h('img', {
+              src: BADGE_URL, alt: 'Google Play で手に入れよう', width: BADGE_WIDTH,
+              onError: function () { setBadgeOk(false); },
+              style: { display: 'block', width: BADGE_WIDTH, height: 'auto' },
+            })
+          )
+        : h('a', {
+            href: STORE_URL, target: '_blank', rel: 'noopener',
+            style: {
+              display: 'block', textAlign: 'center', padding: '12px', borderRadius: 10,
+              background: '#1A6B3C', color: '#FFFFFF', fontWeight: 800, fontSize: 15,
+              textDecoration: 'none',
+            },
+          }, 'Google Play で見る'),
       h('div', {
-        style: { fontSize: 11, color: '#4B7A5E', marginTop: 8, textAlign: 'center' },
-      }, 'Android 13 以上・この HTML 版もこれまでどおり使えます')
+        style: { fontSize: 11, color: '#4B7A5E', marginTop: 4, textAlign: 'center' },
+      }, 'Android 13 以上・この HTML 版もこれまでどおり使えます'),
+      h('div', {
+        style: { fontSize: 10, color: '#7A9A86', marginTop: 6, textAlign: 'center' },
+      }, 'Google Play および Google Play ロゴは Google LLC の商標です。')
     );
   }
 
