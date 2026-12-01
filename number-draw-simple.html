@@ -7,9 +7,11 @@
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>番号引き（簡易版）</title>
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- 版を固定する。以前は unpkg の版なし指定で、最新版（2026-12 時点で Babel 8.1.4・React 18.3.1）が
+       そのつど読まれていた。今は動いているが、更新で予告なく動きが変わらないよう、ほかの2ページと同じ版・配信元にそろえる -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
   <script src="app-promo.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
