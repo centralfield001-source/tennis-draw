@@ -2,14 +2,14 @@
 // 文言とリンクはここだけで直せるように、1つのファイルにまとめている。
 //
 // - iPhone / iPad には出さない（Android 版しかないため）
-// - 「×」で閉じると、その端末では二度と出さない（localStorage。使えない環境では毎回出るだけ）
+// - 閉じるボタンは置かない（2026-12-01 利用者の判断）。最初の画面の下だけなので邪魔になりにくく、
+//   うっかり消して後で見つからない、を避ける。以前の版で閉じた人の記録（tennisAppPromoDismissed）は読まない
 // - 練習の進行中（カード引き・ラウンド画面）には出さない。置く側で setup 画面だけに入れる
 // - 文言は Android 版の無料の範囲で書く。ミックス優先は Android 版では Pro なので書かない
 (function () {
   var STORE_URL =
     'https://play.google.com/store/apps/details?id=com.as1studio.tennisdraw' +
     '&referrer=utm_source%3Dhtml_draw%26utm_medium%3Dweb%26utm_campaign%3Dapp_promo';
-  var DISMISS_KEY = 'tennisAppPromoDismissed';
   // Google Play の公式バッジ（日本語）。決まり: 高さ 28px 以上・周りに高さの1/4の余白・色や形を変えない・最新版を使う。
   // 最新版を使うため、コピーを置かずに Google のサーバーの画像を表示する。読めなければ文字のボタンに切り替える。
   // 画像は 646x250 で上下に透明な余白がある（本体は 646x192）。幅 240px で本体の高さは約 71px。
@@ -23,44 +23,25 @@
     return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
   }
 
-  function wasDismissed() {
-    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
-  }
-
   function AppPromo() {
     var h = React.createElement;
-    var state = React.useState(function () { return isIOS() || wasDismissed(); });
-    var hidden = state[0], setHidden = state[1];
     var badge = React.useState(true);
     var badgeOk = badge[0], setBadgeOk = badge[1];
-    if (hidden) return null;
-
-    var dismiss = function () {
-      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
-      setHidden(true);
-    };
+    if (isIOS()) return null;
 
     return h('div', {
       style: {
-        position: 'relative', marginTop: 24, padding: '16px 16px 14px',
+        marginTop: 24, padding: '16px 16px 14px',
         background: '#FFFFFF', borderRadius: 14, border: '1.5px solid #C6E0CF',
         boxShadow: '0 1px 8px rgba(0,0,0,0.06)', textAlign: 'left',
         fontFamily: "'Segoe UI', system-ui, sans-serif", width: '100%',
       },
     },
-      h('button', {
-        onClick: dismiss, 'aria-label': 'この案内を閉じる',
-        style: {
-          position: 'absolute', top: 6, right: 6, width: 32, height: 32,
-          border: 'none', background: 'none', color: '#4B7A5E',
-          fontSize: 18, lineHeight: '32px', cursor: 'pointer',
-        },
-      }, '×'),
       h('div', {
         style: { fontSize: 11, fontWeight: 700, color: '#4B7A5E', letterSpacing: 1.5, marginBottom: 4, textAlign: 'center' },
       }, 'お知らせ'),
       h('div', {
-        style: { fontSize: 18, fontWeight: 900, color: '#0F2D1C', marginBottom: 4, padding: '0 28px', textAlign: 'center' },
+        style: { fontSize: 18, fontWeight: 900, color: '#0F2D1C', marginBottom: 4, textAlign: 'center' },
       }, 'Android アプリ版ができました'),
       badgeOk
         ? h('a', {
