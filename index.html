@@ -5,7 +5,80 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta http-equiv="refresh" content="0; url=number-draw.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テニス乱数表</title>
+  <meta name="description" content="カードを引いて番号を決め、ダブルス練習会の組み合わせを自動で作ります。">
+  <meta property="og:title" content="テニス乱数表">
+  <meta property="og:description" content="カードを引いて番号を決め、ダブルス練習会の組み合わせを自動で作ります。">
+  <!-- 人に伝えるURLはこのページ（https://as1studio.app/tennis-draw/）だけ。
+       以前に伝えた number-draw.html・number-draw-simple.html は、ここへ移すだけのページにしてある。
+       2つの入口はただのリンクなので、下の React が読めなくても使える（React は案内カードにだけ要る） -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script defer src="app-promo.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F0F7F2; color: #0F2D1C; font-family: 'Segoe UI', system-ui, sans-serif; }
+    header {
+      background: linear-gradient(135deg, #1A6B3C 0%, #2E8B57 100%);
+      padding: 30px 20px 24px; text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    h1 { font-size: 24px; font-weight: 900; color: #FFFFFF; }
+    header p { font-size: 13px; color: #D3EBDB; margin-top: 6px; line-height: 1.6; }
+    main { max-width: 480px; margin: 0 auto; padding: 20px 16px 60px; }
+    h2 { font-size: 15px; font-weight: 800; color: #0F2D1C; margin-bottom: 12px; }
+    .choice {
+      display: flex; align-items: center; gap: 14px;
+      background: #FFFFFF; border: 2px solid #1A6B3C; border-radius: 16px;
+      padding: 18px 16px; margin-bottom: 12px;
+      color: inherit; text-decoration: none;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice:active { background: #E8F5EE; }
+    .choice:focus-visible { outline: 3px solid #A0BB1A; outline-offset: 2px; }
+    .icon { font-size: 30px; line-height: 1; flex-shrink: 0; }
+    .text { flex: 1; min-width: 0; }
+    .name { display: block; font-size: 18px; font-weight: 900; color: #1A6B3C; }
+    .desc { display: block; font-size: 13px; color: #3F6B51; line-height: 1.6; margin-top: 3px; }
+    .arrow { font-size: 24px; color: #1A6B3C; flex-shrink: 0; }
+    .note { font-size: 12px; color: #4B7A5E; line-height: 1.7; text-align: center; }
+  </style>
 </head>
-<body></body>
+<body>
+  <header>
+    <h1>🎾 テニス乱数表</h1>
+    <p>カードを引いて番号を決め、<br>ダブルス練習会の組み合わせを作ります</p>
+  </header>
+  <main>
+    <h2>始め方を選んでください</h2>
+    <a class="choice" href="draw-names.html">
+      <span class="icon" aria-hidden="true">📝</span>
+      <span class="text">
+        <span class="name">名前を入れて始める</span>
+        <span class="desc">参加者の名前を登録し、1人ずつカードを引きます。乱数表に名前が出ます</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="choice" href="draw-count.html">
+      <span class="icon" aria-hidden="true">🔢</span>
+      <span class="text">
+        <span class="name">人数だけで始める（簡易版）</span>
+        <span class="desc">男女の人数を入れるだけ。すぐにカードを配れます。乱数表には番号が出ます</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+    <p class="note">どちらも、4人以上で使えます</p>
+
+    <!-- Android アプリ版の案内（app-promo.js） -->
+    <div id="promo"></div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.React || !window.ReactDOM || !window.AppPromo) return;
+      ReactDOM.createRoot(document.getElementById('promo')).render(React.createElement(window.AppPromo));
+    });
+  </script>
+</body>
 </html>
